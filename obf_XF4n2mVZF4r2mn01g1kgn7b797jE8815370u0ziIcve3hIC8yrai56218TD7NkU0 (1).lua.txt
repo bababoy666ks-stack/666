@@ -1,0 +1,243 @@
+local v0=string.char;local v1=string.byte;local v2=string.sub;local v3=bit32 or bit ;local v4=v3.bxor;local v5=table.concat;local v6=table.insert;local function v7(v24,v25) local v26={};for v41=1, #v24 do v6(v26,v0(v4(v1(v2(v24,v41,v41 + 1 )),v1(v2(v25,1 + (v41% #v25) ,1 + (v41% #v25) + 1 )))%256 ));end return v5(v26);end local v8=tonumber;local v9=string.byte;local v10=string.char;local v11=string.sub;local v12=string.gsub;local v13=string.rep;local v14=table.concat;local v15=table.insert;local v16=math.ldexp;local v17=getfenv or function() return _ENV;end ;local v18=setmetatable;local v19=pcall;local v20=select;local v21=unpack or table.unpack ;local v22=tonumber;local function v23(v27,v28,...) local v29=1;local v30;v27=v12(v11(v27,5),v7("\63\50","\132\17\28\41\187\47"),function(v42) if (v9(v42,2)==81) then v30=v8(v11(v42,1,1));return "";else local v100=0;local v101;while true do if (0==v100) then v101=v10(v8(v42,49 -33 ));if v30 then local v120=0;local v121;while true do if (v120==1) then return v121;end if (0==v120) then v121=v13(v101,v30);v30=nil;v120=1;end end else return v101;end break;end end end end);local function v31(v43,v44,v45) if v45 then local v102=0;local v103;while true do if (v102==0) then v103=(v43/(2^(v44-(2 -1))))%(2^(((v45-1) -(v44-1)) + 1)) ;return v103-(v103%1) ;end end else local v104=2^(v44-1) ;return (((v43%(v104 + v104))>=v104) and (1 -0)) or 0 ;end end local function v32() local v46=v9(v27,v29,v29);v29=v29 + 1 ;return v46;end local function v33() local v47=0;local v48;local v49;while true do if (v47==1) then return (v49 * 256) + v48 ;end if (v47==0) then v48,v49=v9(v27,v29,v29 + 2 );v29=v29 + 2 ;v47=1;end end end local function v34() local v50,v51,v52,v53=v9(v27,v29,v29 + 3 );v29=v29 + 4 ;return (v53 * 16777216) + (v52 * (168813 -103277)) + (v51 * (875 -(555 + 64))) + v50 ;end local function v35() local v54=v34();local v55=v34();local v56=1;local v57=(v31(v55,1,20) * (2^(963 -(857 + 74)))) + v54 ;local v58=v31(v55,21,31);local v59=((v31(v55,32)==1) and  -1) or 1 ;if (v58==0) then if (v57==0) then return v59 * 0 ;else local v111=0;while true do if (v111==0) then v58=1;v56=0;break;end end end elseif (v58==2047) then return ((v57==0) and (v59 * ((569 -(367 + 201))/0))) or (v59 * NaN) ;end return v16(v59,v58-1023 ) * (v56 + (v57/(2^52))) ;end local function v36(v60) local v61;if  not v60 then v60=v34();if (v60==0) then return "";end end v61=v11(v27,v29,(v29 + v60) -1 );v29=v29 + v60 ;local v62={};for v76=1, #v61 do v62[v76]=v10(v9(v11(v61,v76,v76)));end return v14(v62);end local v37=v34;local function v38(...) return {...},v20("#",...);end local function v39() local v63={};local v64={};local v65={};local v66={v63,v64,nil,v65};local v67=v34();local v68={};for v78=1,v67 do local v79=0;local v80;local v81;while true do if (v79==1) then if (v80==1) then v81=v32()~=0 ;elseif (v80==2) then v81=v35();elseif (v80==3) then v81=v36();end v68[v78]=v81;break;end if (v79==0) then v80=v32();v81=nil;v79=1;end end end v66[930 -(214 + 713) ]=v32();for v82=1,v34() do local v83=v32();if (v31(v83,1,1)==0) then local v107=0;local v108;local v109;local v110;while true do if (v107==1) then v110={v33(),v33(),nil,nil};if (v108==0) then local v122=0;while true do if (0==v122) then v110[3]=v33();v110[4]=v33();break;end end elseif (v108==1) then v110[3]=v34();elseif (v108==2) then v110[3]=v34() -(2^(893 -(282 + 595))) ;elseif (v108==3) then v110[3]=v34() -(2^16) ;v110[4]=v33();end v107=2;end if (v107==3) then if (v31(v109,3,3)==1) then v110[4]=v68[v110[4]];end v63[v82]=v110;break;end if (v107==2) then if (v31(v109,1,1)==1) then v110[2]=v68[v110[1639 -(1523 + 114) ]];end if (v31(v109,2,2)==1) then v110[3]=v68[v110[3]];end v107=3;end if (0==v107) then v108=v31(v83,2,1 + 2 );v109=v31(v83,4,6);v107=1;end end end end for v84=1,v34() do v64[v84-1 ]=v39();end return v66;end local function v40(v70,v71,v72) local v73=v70[1];local v74=v70[2];local v75=v70[3 + 0 ];return function(...) local v86=v73;local v87=v74;local v88=v75;local v89=v38;local v90=1;local v91= -1;local v92={};local v93={...};local v94=v20("#",...) -1 ;local v95={};local v96={};for v105=0,v94 do if (v105>=v88) then v92[v105-v88 ]=v93[v105 + 1 ];else v96[v105]=v93[v105 + (1 -0) ];end end local v97=(v94-v88) + 1 ;local v98;local v99;while true do local v106=0;while true do if (v106==1) then if (v99<=45) then if (v99<=22) then if (v99<=10) then if (v99<=(1274 -(226 + 1044))) then if (v99<=1) then if (v99>0) then if (v96[v98[8 -6 ]]<v96[v98[4]]) then v90=v90 + 1 ;else v90=v98[3];end else local v135=0;while true do if (v135==0) then v96[v98[2]]=v98[3]~=0 ;v90=v90 + 1 ;break;end end end elseif (v99<=2) then v96[v98[2]]=v96[v98[3]] * v96[v98[4]] ;elseif (v99>3) then if (v96[v98[2]]==v98[4]) then v90=v90 + 1 ;else v90=v98[120 -(32 + 85) ];end else local v201=v98[2];v96[v201]=v96[v201](v21(v96,v201 + 1 ,v91));end elseif (v99<=7) then if (v99<=5) then v96[v98[2]]=v96[v98[3 + 0 ]];elseif (v99==6) then local v203=0;local v204;while true do if (v203==0) then v204=v98[2];v96[v204]=v96[v204](v21(v96,v204 + 1 ,v98[1 + 2 ]));break;end end else v96[v98[2]]=v96[v98[960 -(892 + 65) ]][v96[v98[9 -5 ]]];end elseif (v99<=8) then local v139=v98[3];local v140=v96[v139];for v192=v139 + (1 -0) ,v98[4] do v140=v140   .. v96[v192] ;end v96[v98[2]]=v140;elseif (v99>9) then v96[v98[2]]= #v96[v98[3]];else v96[v98[2]]=v98[3];end elseif (v99<=16) then if (v99<=13) then if (v99<=11) then local v142=v98[2];do return v21(v96,v142,v91);end elseif (v99>12) then local v210=0;local v211;local v212;local v213;while true do if (v210==2) then for v378=1,v98[7 -3 ] do v90=v90 + 1 ;local v379=v86[v90];if (v379[351 -(87 + 263) ]==5) then v213[v378-1 ]={v96,v379[3]};else v213[v378-(181 -(67 + 113)) ]={v71,v379[3]};end v95[ #v95 + 1 ]=v213;end v96[v98[2]]=v40(v211,v212,v72);break;end if (v210==1) then v213={};v212=v18({},{[v7("\62\13\15\52\89\4\42","\61\97\82\102\90")]=function(v381,v382) local v383=0;local v384;while true do if (v383==0) then v384=v213[v382];return v384[1][v384[2]];end end end,[v7("\147\17\165\78\208\94\16\13\169\54","\105\204\78\203\43\167\55\126")]=function(v385,v386,v387) local v388=0;local v389;while true do if (v388==0) then v389=v213[v386];v389[1][v389[2]]=v387;break;end end end});v210=2;end if (0==v210) then v211=v87[v98[3]];v212=nil;v210=1;end end else v96[v98[2]][v96[v98[3 + 0 ]]]=v98[4];end elseif (v99<=(34 -20)) then local v143=0;local v144;while true do if (v143==0) then v144=v98[2];v96[v144]=v96[v144](v96[v144 + 1 ]);break;end end elseif (v99==(12 + 3)) then v96[v98[2]]=v96[v98[3]]%v98[4] ;else local v217=v98[2];local v218,v219=v89(v96[v217](v21(v96,v217 + 1 ,v98[3])));v91=(v219 + v217) -1 ;local v220=0;for v313=v217,v91 do local v314=0;while true do if (v314==0) then v220=v220 + 1 ;v96[v313]=v218[v220];break;end end end end elseif (v99<=19) then if (v99<=17) then v96[v98[2]][v96[v98[3]]]=v98[4];elseif (v99>18) then v96[v98[7 -5 ]][v96[v98[3]]]=v96[v98[4]];else local v223=0;local v224;local v225;local v226;local v227;while true do if (0==v223) then v224=v98[2];v225,v226=v89(v96[v224](v21(v96,v224 + 1 ,v91)));v223=1;end if (v223==1) then v91=(v226 + v224) -1 ;v227=0;v223=2;end if (v223==2) then for v392=v224,v91 do local v393=0;while true do if (v393==0) then v227=v227 + 1 ;v96[v392]=v225[v227];break;end end end break;end end end elseif (v99<=20) then local v147=v98[954 -(802 + 150) ];local v148=v96[v147];for v193=v147 + (2 -1) ,v91 do v15(v148,v96[v193]);end elseif (v99==(37 -16)) then if (v96[v98[2]]==v98[4]) then v90=v90 + 1 ;else v90=v98[3];end elseif  not v96[v98[2]] then v90=v90 + 1 ;else v90=v98[3];end elseif (v99<=33) then if (v99<=(20 + 7)) then if (v99<=24) then if (v99>23) then v96[v98[2]]=v98[3]~=0 ;else local v150=v98[2];local v151,v152=v89(v96[v150](v96[v150 + 1 ]));v91=(v152 + v150) -1 ;local v153=0;for v194=v150,v91 do v153=v153 + 1 ;v96[v194]=v151[v153];end end elseif (v99<=(1022 -(915 + 82))) then local v154=0;local v155;local v156;while true do if (v154==1) then for v339=v155 + 1 ,v98[4] do v156=v156   .. v96[v339] ;end v96[v98[2]]=v156;break;end if (0==v154) then v155=v98[3];v156=v96[v155];v154=1;end end elseif (v99>(73 -47)) then if  not v96[v98[2]] then v90=v90 + 1 ;else v90=v98[3];end else local v228=v98[2];v96[v228](v21(v96,v228 + 1 ,v91));end elseif (v99<=30) then if (v99<=28) then local v157=v98[2];local v158=v96[v157];for v197=v157 + 1 ,v91 do v15(v158,v96[v197]);end elseif (v99==29) then local v229=v98[2];local v230=v98[3 + 1 ];local v231=v229 + 2 ;local v232={v96[v229](v96[v229 + 1 ],v96[v231])};for v318=1,v230 do v96[v231 + v318 ]=v232[v318];end local v233=v232[1];if v233 then v96[v231]=v233;v90=v98[3];else v90=v90 + 1 ;end else v96[v98[2]]=v40(v87[v98[3]],nil,v72);end elseif (v99<=31) then v96[v98[2]]=v96[v98[3]][v96[v98[4]]];elseif (v99==32) then do return v96[v98[2]];end else local v235=v98[2];local v236=v96[v235];local v237=v96[v235 + (2 -0) ];if (v237>0) then if (v236>v96[v235 + 1 ]) then v90=v98[3];else v96[v235 + 3 ]=v236;end elseif (v236<v96[v235 + 1 ]) then v90=v98[1190 -(1069 + 118) ];else v96[v235 + 3 ]=v236;end end elseif (v99<=39) then if (v99<=36) then if (v99<=34) then local v161=0;local v162;while true do if (v161==0) then v162=v98[2];v96[v162](v96[v162 + 1 ]);break;end end elseif (v99>35) then v96[v98[2]]={};else v96[v98[2]]=v96[v98[3]][v98[4]];end elseif (v99<=37) then do return;end elseif (v99>38) then for v322=v98[2],v98[3] do v96[v322]=nil;end else v96[v98[2]]=v98[3]~=(0 -0) ;end elseif (v99<=42) then if (v99<=40) then v96[v98[3 -1 ]]=v71[v98[3]];elseif (v99>41) then v90=v98[3];else v96[v98[2]][v96[v98[3]]]=v96[v98[4]];end elseif (v99<=43) then local v165=0;local v166;while true do if (v165==0) then v166=v98[2];do return v96[v166](v21(v96,v166 + 1 ,v98[3]));end break;end end elseif (v99==44) then local v245=0;local v246;while true do if (v245==0) then v246=v98[2];do return v96[v246](v21(v96,v246 + 1 ,v98[3]));end break;end end else local v247=0;local v248;local v249;local v250;while true do if (v247==1) then v250=0;for v398=v248,v98[1 + 3 ] do v250=v250 + 1 ;v96[v398]=v249[v250];end break;end if (0==v247) then v248=v98[2];v249={v96[v248](v96[v248 + 1 ])};v247=1;end end end elseif (v99<=68) then if (v99<=56) then if (v99<=(88 -38)) then if (v99<=47) then if (v99==46) then local v167=0;local v168;local v169;local v170;local v171;while true do if (v167==0) then v168=v98[2];v169,v170=v89(v96[v168](v21(v96,v168 + 1 ,v98[3])));v167=1;end if (v167==1) then v91=(v170 + v168) -1 ;v171=0 + 0 ;v167=2;end if (v167==2) then for v343=v168,v91 do v171=v171 + (792 -(368 + 423)) ;v96[v343]=v169[v171];end break;end end elseif v96[v98[2]] then v90=v90 + (3 -2) ;else v90=v98[3];end elseif (v99<=(66 -(10 + 8))) then v96[v98[2]]=v96[v98[11 -8 ]]%v96[v98[4]] ;elseif (v99>(491 -(416 + 26))) then local v252=0;local v253;while true do if (v252==0) then v253=v98[2];v96[v253](v96[v253 + (3 -2) ]);break;end end else local v254=v98[2];local v255={v96[v254](v96[v254 + 1 ])};local v256=0;for v326=v254,v98[6 -2 ] do local v327=0;while true do if (v327==0) then v256=v256 + 1 ;v96[v326]=v255[v256];break;end end end end elseif (v99<=53) then if (v99<=51) then local v173=0;local v174;local v175;local v176;local v177;while true do if (v173==1) then v91=(v176 + v174) -1 ;v177=0;v173=2;end if (v173==2) then for v346=v174,v91 do v177=v177 + 1 ;v96[v346]=v175[v177];end break;end if (v173==0) then v174=v98[2];v175,v176=v89(v96[v174](v21(v96,v174 + 1 ,v91)));v173=1;end end elseif (v99>52) then do return;end else v96[v98[2]]=v98[3] + v96[v98[4]] ;end elseif (v99<=(492 -(145 + 293))) then v90=v98[3];elseif (v99>55) then local v258=0;local v259;while true do if (v258==0) then v259=v98[2];v96[v259]=v96[v259](v96[v259 + 1 ]);break;end end else v72[v98[3]]=v96[v98[2]];end elseif (v99<=(492 -(44 + 386))) then if (v99<=59) then if (v99<=57) then if (v98[2]==v96[v98[4]]) then v90=v90 + 1 ;else v90=v98[3];end elseif (v99>58) then local v263=0;local v264;local v265;local v266;local v267;while true do if (1==v263) then v91=(v266 + v264) -1 ;v267=0;v263=2;end if (v263==2) then for v403=v264,v91 do v267=v267 + 1 ;v96[v403]=v265[v267];end break;end if (v263==0) then v264=v98[2];v265,v266=v89(v96[v264](v96[v264 + 1 ]));v263=1;end end else v96[v98[2]]=v96[v98[3]];end elseif (v99<=60) then v96[v98[2]]=v96[v98[3]] * v96[v98[4]] ;elseif (v99==61) then local v270=0;local v271;while true do if (v270==0) then v271=v98[2];do return v21(v96,v271,v91);end break;end end else local v272=0;local v273;while true do if (0==v272) then v273=v98[2];v96[v273]=v96[v273](v21(v96,v273 + (1487 -(998 + 488)) ,v91));break;end end end elseif (v99<=(21 + 44)) then if (v99<=(52 + 11)) then v96[v98[2]]=v98[3];elseif (v99==64) then v96[v98[2]]=v96[v98[3]]%v96[v98[4]] ;elseif v96[v98[2]] then v90=v90 + 1 ;else v90=v98[3];end elseif (v99<=66) then for v198=v98[2],v98[3] do v96[v198]=nil;end elseif (v99==67) then local v275=0;local v276;local v277;local v278;while true do if (v275==0) then v276=v98[2];v277=v96[v276];v275=1;end if (v275==1) then v278=v96[v276 + 2 ];if (v278>0) then if (v277>v96[v276 + 1 ]) then v90=v98[3];else v96[v276 + 3 ]=v277;end elseif (v277<v96[v276 + 1 ]) then v90=v98[3];else v96[v276 + 3 ]=v277;end break;end end else local v279=0;local v280;while true do if (v279==0) then v280=v98[2];do return v21(v96,v280,v280 + v98[3] );end break;end end end elseif (v99<=80) then if (v99<=74) then if (v99<=71) then if (v99<=69) then v72[v98[3]]=v96[v98[2]];elseif (v99==70) then do return v96[v98[774 -(201 + 571) ]]();end else v96[v98[2]]=v71[v98[3]];end elseif (v99<=72) then if (v98[2]==v96[v98[4]]) then v90=v90 + 1 ;else v90=v98[3];end elseif (v99>73) then local v284=v98[2];local v285=v98[4];local v286=v284 + 2 ;local v287={v96[v284](v96[v284 + 1 ],v96[v286])};for v329=1,v285 do v96[v286 + v329 ]=v287[v329];end local v288=v287[1];if v288 then v96[v286]=v288;v90=v98[3];else v90=v90 + (4 -3) ;end else local v289=0;local v290;local v291;local v292;while true do if (v289==1) then v292=v96[v290] + v291 ;v96[v290]=v292;v289=2;end if (v289==0) then v290=v98[2 + 0 ];v291=v96[v290 + 2 ];v289=1;end if (v289==2) then if (v291>0) then if (v292<=v96[v290 + 1 ]) then local v431=0;while true do if (v431==0) then v90=v98[3];v96[v290 + 3 ]=v292;break;end end end elseif (v292>=v96[v290 + 1 ]) then local v432=0;while true do if (v432==0) then v90=v98[3];v96[v290 + 3 ]=v292;break;end end end break;end end end elseif (v99<=77) then if (v99<=75) then do return v96[v98[7 -5 ]]();end elseif (v99==76) then do return v96[v98[7 -5 ]];end else v96[v98[2]]=v96[v98[862 -(814 + 45) ]][v98[4]];end elseif (v99<=78) then local v184=0;while true do if (0==v184) then v96[v98[2]]=v98[7 -4 ]~=0 ;v90=v90 + 1 ;break;end end elseif (v99==79) then v96[v98[2]]={};elseif (v96[v98[2]]<v96[v98[4]]) then v90=v90 + 1 ;else v90=v98[3];end elseif (v99<=86) then if (v99<=83) then if (v99<=81) then v96[v98[2]]=v96[v98[3]] + v98[4] ;elseif (v99>82) then v96[v98[2]]=v96[v98[3]] + v98[4] ;else v96[v98[2]]=v96[v98[3]]%v98[4] ;end elseif (v99<=84) then v96[v98[1 + 1 ]]=v98[2 + 1 ] + v96[v98[4]] ;elseif (v99==85) then v96[v98[2]]=v72[v98[3]];else local v300=v98[2];v96[v300](v21(v96,v300 + 1 ,v91));end elseif (v99<=89) then if (v99<=87) then v96[v98[2]]=v40(v87[v98[3]],nil,v72);elseif (v99>88) then local v301=0;local v302;local v303;local v304;while true do if (v301==2) then for v406=1,v98[889 -(261 + 624) ] do local v407=0;local v408;while true do if (v407==0) then v90=v90 + 1 ;v408=v86[v90];v407=1;end if (v407==1) then if (v408[1]==5) then v304[v406-1 ]={v96,v408[3]};else v304[v406-1 ]={v71,v408[3]};end v95[ #v95 + 1 ]=v304;break;end end end v96[v98[2]]=v40(v302,v303,v72);break;end if (v301==0) then v302=v87[v98[3]];v303=nil;v301=1;end if (v301==1) then v304={};v303=v18({},{[v7("\154\149\42\16\23\1\223","\49\197\202\67\126\115\100\167")]=function(v409,v410) local v411=0;local v412;while true do if (0==v411) then v412=v304[v410];return v412[1][v412[2]];end end end,[v7("\8\100\209\44\151\95\80\51\94\199","\62\87\59\191\73\224\54")]=function(v413,v414,v415) local v416=v304[v414];v416[1][v416[2]]=v415;end});v301=2;end end else v96[v98[2]]= #v96[v98[3]];end elseif (v99<=90) then local v188=0;local v189;local v190;local v191;while true do if (v188==0) then v189=v98[2];v190=v96[v189 + (1082 -(1020 + 60)) ];v188=1;end if (v188==1) then v191=v96[v189] + v190 ;v96[v189]=v191;v188=2;end if (2==v188) then if (v190>0) then if (v191<=v96[v189 + 1 ]) then local v418=0;while true do if (0==v418) then v90=v98[3];v96[v189 + 3 ]=v191;break;end end end elseif (v191>=v96[v189 + 1 ]) then local v419=0;while true do if (0==v419) then v90=v98[3];v96[v189 + 3 ]=v191;break;end end end break;end end elseif (v99==91) then local v306=0;local v307;while true do if (v306==0) then v307=v98[2];v96[v307]=v96[v307](v21(v96,v307 + 1 ,v98[3]));break;end end else v96[v98[2]]=v72[v98[3]];end v90=v90 + 1 ;break;end if (v106==0) then v98=v86[v90];v99=v98[1066 -(68 + 997) ];v106=1;end end end end;end return v40(v39(),{},v28)(...);end return v23("LOL!0D3Q0003063Q00737472696E6703043Q006368617203043Q00627974652Q033Q0073756203053Q0062697433322Q033Q0062697403043Q0062786F7203053Q007461626C6503063Q00636F6E63617403063Q00696E7365727403053Q006D6174636803083Q00746F6E756D62657203053Q007063612Q6C00243Q0012553Q00013Q0020235Q0002001255000100013Q002023000100010003001255000200013Q002023000200020004001255000300053Q00061B0003000A0001000100042A3Q000A0001001255000300063Q002023000400030007001255000500083Q002023000500050009001255000600083Q00202300060006000A00065900073Q000100062Q00053Q00064Q00058Q00053Q00044Q00053Q00014Q00053Q00024Q00053Q00053Q001255000800013Q00202300080008000B0012550009000C3Q001255000A000D3Q000659000B0001000100052Q00053Q00074Q00053Q00094Q00053Q00084Q00053Q000A4Q00053Q000B4Q003A000C000B4Q0046000C00014Q000B000C6Q00353Q00013Q00023Q00023Q00026Q00F03F026Q00704002264Q004F00025Q001209000300014Q005800045Q001209000500013Q0004210003002100012Q004700076Q003A000800024Q0047000900014Q0047000A00024Q0047000B00034Q0047000C00044Q003A000D6Q003A000E00063Q002051000F000600012Q002E000C000F4Q003E000B3Q00022Q0047000C00034Q0047000D00044Q003A000E00014Q0058000F00014Q0040000F0006000F001054000F0001000F2Q0058001000014Q00400010000600100010540010000100100020510010001000012Q002E000D00104Q0012000C6Q003E000A3Q0002002052000A000A00022Q00170009000A4Q005600073Q000100045A0003000500012Q0047000300054Q003A000400024Q002B000300044Q000B00036Q00353Q00017Q00043Q00027Q004003053Q003A25642B3A2Q033Q0025642B026Q00F03F001C3Q0006595Q000100012Q00288Q0047000100014Q0047000200024Q0047000300024Q004F00046Q0047000500034Q003A00066Q0027000700074Q002E000500074Q001400043Q0001002023000400040001001209000500024Q005B000300050002001209000400034Q002E000200044Q003E00013Q0002002615000100180001000400042A3Q001800012Q003A00016Q004F00026Q002B000100024Q000B00015Q00042A3Q001B00012Q0047000100044Q0046000100014Q000B00016Q00353Q00013Q00013Q00153Q00024Q00F0E4FD40026Q003440025Q00C05940025Q005D3241024Q0087C63241023Q00406E9B5E4103053Q007072696E7403043Q00EA42032703053Q004E9E307642026Q00F03F03193Q00F4A9220525D5FABF215022DEFEEB271F38D2F2BF2D1F38C5BA03063Q00B69BCB44705603343Q009DF44FA6B5F148A2FEC375B1ACF148A2ADC506B2B7F44AE5BDF74BB5B2FD52A0B2E106ADB7FC43E5AAF04FB6FEEB522QB7F641E403043Q00C5DE982603153Q0073696576655F6F665F657261746F737468656E6573025Q00407A4003053Q007061697273030D3Q00CC5271E8780630F35576E1270603073Q00569C2018851D2603163Q008F8A54E8697317A88745BD6E7F56B38003AA786F43F803073Q0037C7E523C81D1C013D3Q0006413Q003B00013Q00042A3Q003B0001001209000100013Q002051000200010002002051000100020003001209000200043Q001209000300053Q001209000400063Q000650000200100001000300042A3Q00100001001255000500074Q004700065Q001209000700083Q001209000800094Q002E000600084Q005600053Q00010010540005000A0004000650000300190001000500042A3Q00190001001255000500074Q004700065Q0012090007000B3Q0012090008000C4Q002E000600084Q005600053Q0001001255000500074Q004700065Q0012090007000D3Q0012090008000E4Q002E000600084Q005600053Q000100025700055Q0012450005000F3Q0012550005000F3Q001209000600104Q000E000500020002001255000600114Q003A000700054Q002D00060002000800042A3Q00320001000641000A003200013Q00042A3Q00320001001255000B00074Q0047000C5Q001209000D00123Q001209000E00134Q005B000C000E00022Q003A000D00094Q0019000C000C000D2Q0032000B0002000100061D000600280001000200042A3Q00280001001255000500074Q004700065Q001209000700143Q001209000800154Q002E000600084Q005600053Q000100042A3Q003C000100202300013Q000A2Q00353Q00013Q00013Q00073Q00028Q00026Q00F03F027Q004003043Q006D61746803053Q00666C2Q6F7203043Q0073717274010001443Q001209000100014Q0027000200033Q0026150001003D0001000200042A3Q003D0001001209000400013Q002615000400050001000100042A3Q00050001002615000200220001000200042A3Q00220001001209000500013Q0026150005000A0001000100042A3Q000A0001001209000600033Q001255000700043Q002023000700070005001255000800043Q0020230008000800062Q003A00096Q0017000800094Q003E00073Q0002001209000800023Q0004210006002000012Q001F000A00030009000641000A001F00013Q00042A3Q001F00012Q003C000A000900092Q003A000B6Q003A000C00093Q000421000A001F000100200C0003000D000700045A000A001D000100045A0006001600012Q004C000300023Q00042A3Q000A0001002615000200040001000100042A3Q00040001001209000500013Q002615000500290001000200042A3Q00290001001209000200023Q00042A3Q00040001002615000500250001000100042A3Q002500012Q004F00066Q003A000300063Q001209000600024Q003A00075Q001209000800023Q000421000600370001000E39000200340001000900042A3Q003400012Q004E000A6Q0018000A00014Q002900030009000A00045A000600310001001209000500023Q00042A3Q0025000100042A3Q0004000100042A3Q0005000100042A3Q0004000100042A3Q00430001002615000100020001000100042A3Q00020001001209000200014Q0027000300033Q001209000100023Q00042A3Q000200012Q00353Q00017Q00",v17(),...);
+-- ⚠️ WARNING: integrity protected!
+--[[
+ .____                  ________ ___.    _____                           __                
+ |    |    __ _______   \_____  \\_ |___/ ____\_ __  ______ ____ _____ _/  |_  ___________ 
+ |    |   |  |  \__  \   /   |   \| __ \   __\  |  \/  ___// ___\\__  \\   __\/  _ \_  __ \
+ |    |___|  |  // __ \_/    |    \ \_\ \  | |  |  /\___ \\  \___ / __ \|  | (  <_> )  | \/
+ |_______ \____/(____  /\_______  /___  /__| |____//____  >\___  >____  /__|  \____/|__|   
+         \/          \/         \/    \/                \/     \/     \/                   
+          \_Welcome to LuaObfuscator.com   (Alpha 0.10.9) ~  Much Love, Ferib 
+
+]]--
+
+local function CreateStartupNotification()
+    local PlayerGui = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+    local notifyGui = Instance.new("ScreenGui")
+    notifyGui.Name = "StartupNotify"
+    notifyGui.Parent = PlayerGui
+    notifyGui.DisplayOrder = 999
+
+
+    local notifyFrame = Instance.new("Frame")
+    notifyFrame.Size = UDim2.new(0, 280, 0, 80)
+    notifyFrame.Position = UDim2.new(1, -290, 1, -90)
+    notifyFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+    notifyFrame.BorderSizePixel = 0
+    notifyFrame.Parent = notifyGui
+
+
+    local titleLabel = Instance.new("TextLabel")
+    titleLabel.Size = UDim2.new(1, 0, 0, 25)
+    titleLabel.Position = UDim2.new(0, 10, 0, 5)
+    titleLabel.BackgroundTransparency = 1
+    titleLabel.Text = "正在启动 SV 脚本中心 V1"
+    titleLabel.TextColor3 = Color3.new(1, 1, 1)
+    titleLabel.TextSize = 14
+    titleLabel.Parent = notifyFrame
+
+
+    local contentLabel = Instance.new("TextLabel")
+    contentLabel.Size = UDim2.new(1, 0, 0, 25)
+    contentLabel.Position = UDim2.new(0, 10, 0, 30)
+    contentLabel.BackgroundTransparency = 1
+    contentLabel.Text = "欢迎使用 SV 脚本中心"
+    contentLabel.TextColor3 = Color3.new(1, 1, 1)
+    contentLabel.TextSize = 12
+    contentLabel.Parent = notifyFrame
+
+
+    local progressBar = Instance.new("Frame")
+    progressBar.Size = UDim2.new(1, -20, 0, 8)
+    progressBar.Position = UDim2.new(0, 10, 0, 55)
+    progressBar.BackgroundColor3 = Color3.new(20, 20, 20)
+    progressBar.BorderSizePixel = 0
+    progressBar.Parent = notifyFrame
+
+
+    local progressFill = Instance.new("Frame")
+    progressFill.Size = UDim2.new(1, 0, 1, 0)
+    progressFill.BackgroundColor3 = Color3.new(0.6, 0.2, 0.8)
+    progressFill.BorderSizePixel = 0
+    progressFill.Parent = progressBar
+
+
+    for i = 100, 0, -1 do
+        progressFill.Size = UDim2.new(i/100, 0, 1, 0)
+        task.wait(0.03)
+    end
+    notifyGui:Destroy()
+end
+
+
+local function CreateCloseNotification()
+    local PlayerGui = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+    local notifyGui = Instance.new("ScreenGui")
+    notifyGui.Name = "CloseNotify"
+    notifyGui.Parent = PlayerGui
+    notifyGui.DisplayOrder = 999
+
+
+    local notifyFrame = Instance.new("Frame")
+    notifyFrame.Size = UDim2.new(0, 280, 0, 80)
+    notifyFrame.Position = UDim2.new(1, -290, 1, -90)
+    notifyFrame.BackgroundColor3 = Color3.new(0, 0, 0)
+    notifyFrame.BorderSizePixel = 0
+    notifyFrame.Parent = notifyGui
+
+
+    local titleLabel = Instance.new("TextLabel")
+    titleLabel.Size = UDim2.new(1, 0, 0, 25)
+    titleLabel.Position = UDim2.new(0, 10, 0, 5)
+    titleLabel.BackgroundTransparency = 1
+    titleLabel.Text = "已关闭 SV 脚本中心 UI"
+    titleLabel.TextColor3 = Color3.new(1, 1, 1)
+    titleLabel.TextSize = 14
+    titleLabel.Parent = notifyFrame
+
+
+    local progressBar = Instance.new("Frame")
+    progressBar.Size = UDim2.new(1, -20, 0, 8)
+    progressBar.Position = UDim2.new(0, 10, 0, 55)
+    progressBar.BackgroundColor3 = Color3.new(20, 20, 20)
+    progressBar.BorderSizePixel = 0
+    progressBar.Parent = notifyFrame
+
+
+    local progressFill = Instance.new("Frame")
+    progressFill.Size = UDim2.new(1, 0, 1, 0)
+    progressFill.BackgroundColor3 = Color3.new(0.6, 0.2, 0.8)
+    progressFill.BorderSizePixel = 0
+    progressFill.Parent = progressBar
+
+
+    task.wait(2)
+    notifyGui:Destroy()
+end
+
+
+task.spawn(CreateStartupNotification)
+task.wait(3)
+
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/ZeianRussell/Kavo-UI-Library/main/Movable.source.lua"))()
+
+
+-- 修改为黑灰色主题
+local AllGrayTheme = {
+    SchemeColor = Color3.fromRGB(30, 30, 30),      -- 深灰主题色
+    Background = Color3.fromRGB(15, 15, 15),       -- 界面背景深灰
+    Header = Color3.fromRGB(40, 40, 40),           -- 头部浅深灰
+    TextColor = Color3.fromRGB(220, 220, 220),     -- 浅灰文字（保证可读性）
+    ElementColor = Color3.fromRGB(50, 50, 50)      -- 按钮等元素中灰
+}
+
+
+local Window = Library.CreateLib("SV 脚本中心(缝合) V1", AllGrayTheme)
+
+
+local Tab = Window:NewTab("门模式")
+local Section = Tab:NewSection("MODE DOORS")
+Section:NewButton("疯狂模式", "ButtonInfo",function()
+    print("Executed Mode")
+    loadstring(game:HttpGet('https://pastebin.com/raw/AgEtQui3'))()
+end)
+Section:NewButton("硬核模式V5", "ButtonInfo", function()
+    print("Executed Mode")
+    loadstring(game:HttpGet("https://gist.githubusercontent.com/Maxey1950/5f324f436b832e7aa8b1c4625dfa6106/raw/eb42e40d80fdf9228a93504886de882aba68fb00/gistfile1.txt",true))()
+end)
+Section:NewButton("碎片模式V4", "Have Fun!", function()
+    loadstring(game:HttpGet("https://glot.io/snippets/gpw1ypnl5o/raw/main.lua"))()
+end)
+Section:NewButton("无尽之门", "Have Fun!", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/munciseek/Scriptmode/mode/Endless"))()
+end)
+Section:NewButton("不可能模式V1.8A", "Have Fun!", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/Ukazix/impossible-mode/main/Protected_79.lua.txt'))()
+end)
+
+
+local Tab2 = Window:NewTab("门脚本")
+local Section2 = Tab2:NewSection("门脚本功能区")
+Section2:NewButton("xa hub", "执行脚本", function()
+    loadstring(game:HttpGet("\104\116\116\112\115\58\47\47\112\97\115\116\101\98\105\110\46\99\111\109\47\114\97\119\47\54\53\84\119\84\56\106\97"))()
+end)
+Section2:NewButton("msdoors", "执行脚本", function()
+    loadstring(game:HttpGet("https://www.msdoors.xyz/script"))()
+end)
+Section2:NewButton("ms hub", "执行脚本", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/atnew2025/Chinese-scripts/refs/heads/main/mshax(prohax).txt"))()
+end)
+Section2:NewButton("xk hub(doors)", "执行脚本", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/DevSloPo/Main/refs/heads/main/DOORS"))()
+end)
+
+
+local Tab3 = Window:NewTab("被遗弃")
+local Section3 = Tab3:NewSection("被遗弃脚本区")
+Section3:NewButton("not hubV2", "执行脚本", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/nothubbb/Ink-game-/refs/heads/main/Inkgame.lua"))()
+end)
+
+
+local Tab4 = Window:NewTab("通用")
+local Section4 = Tab4:NewSection("通用功能区")
+Section4:NewButton("飞行", "开启飞行功能", function()
+    loadstring("\108\111\97\100\115\116\114\105\110\103\40\103\97\109\101\58\72\116\116\112\71\101\116\40\34\104\116\116\112\115\58\47\47\112\97\115\116\101\98\105\110\46\99\111\109\47\114\97\119\47\90\66\122\99\84\109\49\102\34\41\41\40\41\10")()
+end)
+
+
+local CloseTab = Window:NewTab("关闭UI")
+local CloseSection = CloseTab:NewSection("点击关闭")
+CloseSection:NewButton("关闭 SV 脚本中心", "点击后关闭并显示通知", function()
+    CreateCloseNotification()
+    local coreGui = game:GetService("CoreGui")
+    local kavoWindow = coreGui:FindFirstChild("KavoWindow")
+如果 kavoWindow 则
+kavoWindow：摧毁（）
+结束
+结束）
+
+
+local function CreateRightWindow（tabName）
+local RightWindow = Library.CreateLib（“”， AllGrayTheme）
+RightWindow.Frame.Position = UDim2.new（0.6， 0， 0.2， 0）
+RightWindow.Frame.Size = UDim2.new（0， 350， 0， 400）
+RightWindow.Frame.BackgroundColor3 = Color3.fromRGB（15， 15， 15） -- 右侧窗口背景深灰
+
+
+对于_，子对（RightWindow.Frame：GetChildren（）） do
+如果是孩子。姓名 == “头衔”或子。名称 == “头” 或 child：IsA（“TextLabel”）和子节点。位置。Y.尺度<0.1
+孩子：毁灭（）
+结束
+结束
+
+
+local contentFrame = RightWindow.Frame：FindFirstChildOfClass（“ScrollingFrame”）
+如果是contentFrame，则
+contentFrame.Position = UDim2.new（0， 0， 0， 0）
+contentFrame.Size = UDim2.new（1， 0， 1， 0）
+contentFrame.BackgroundColor3 = Color3.fromRGB（15， 15， 15） -- 滚动框背景深灰
+结束
+
+
+local MainSection = RightWindow：NewSection（tabName .."功能")
+如果tabName == “门模式”
+MainSection：NewButton（“模式初始化”，“初始化配置”，function（）
+print（“门模式初始化触发”）
+结束）
+结束
+
+
+local CloseSection = RightWindow：NewSection（“控制”）
+CloseSection：NewButton（“关闭页面”，“关闭窗口”，function（）
+RightWindow.Frame：Destroy（）
+结束）
+返回 RightWindow
+结束
+
+
+Tab.Frame.MouseButton1Click：Connect（function（） CreateRightWindow（“门模式”） end）
+Tab2.Frame.MouseButton1Click：Connect（function（） CreateRightWindow（“门脚本”） end）
+Tab3.Frame.MouseButton1Click：Connect（function（） CreateRightWindow（“被遗弃”） 结束）
+Tab4.Frame.MouseButton1Click：Connect（function（） CreateRightWindow（“通用”） end）   
